@@ -20,15 +20,6 @@ window.WealthApi = (() => {
         return requestJson(`/api/profile?name=${encodeURIComponent(name)}&includeAge=${includeAge}`);
     }
 
-    function getMarketData(endpoint, parameters = {}) {
-        const supportedEndpoints = ["search", "quote", "profile", "financials", "history", "news"];
-        if (!supportedEndpoints.includes(endpoint)) {
-            throw new Error("Unsupported market data request.");
-        }
-        const query = new URLSearchParams(parameters);
-        return requestJson(`/api/market/${endpoint}?${query}`);
-    }
-
     function escapeHtml(value) {
         return String(value ?? "").replace(/[&<>"']/g, (character) => ({
             "&": "&amp;",
@@ -65,7 +56,6 @@ window.WealthApi = (() => {
         requestJson,
         getRanking,
         getProfile,
-        getMarketData,
         escapeHtml,
         formatWorth,
         formatTotal,

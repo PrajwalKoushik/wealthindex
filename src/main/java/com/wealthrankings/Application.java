@@ -4,8 +4,6 @@ import org.apache.catalina.Context;
 import org.apache.catalina.connector.Connector;
 import org.apache.catalina.servlets.DefaultServlet;
 import org.apache.catalina.startup.Tomcat;
-import org.apache.tomcat.util.descriptor.web.FilterDef;
-import org.apache.tomcat.util.descriptor.web.FilterMap;
 
 import java.nio.file.Path;
 
@@ -37,21 +35,8 @@ public final class Application {
         context.addServletMappingDecoded("/", "default");
         Tomcat.addServlet(context, "billionaireApi", new BillionaireApiServlet(billionaireService));
         context.addServletMappingDecoded("/api/billionaires/*", "billionaireApi");
-        Tomcat.addServlet(context, "adminAuth", new AdminAuthServlet());
-        context.addServletMappingDecoded("/api/auth/*", "adminAuth");
         Tomcat.addServlet(context, "profileApi", new ProfileApiServlet(new PublicProfileClient()));
         context.addServletMappingDecoded("/api/profile", "profileApi");
-        Tomcat.addServlet(context, "marketApi", new MarketApiServlet(new FmpMarketClient()));
-        context.addServletMappingDecoded("/api/market/*", "marketApi");
-        FilterDef adminFilter = new FilterDef();
-        adminFilter.setFilterName("adminWriteAuthorization");
-        adminFilter.setFilterClass(AdminAuthFilter.class.getName());
-        adminFilter.setFilter(new AdminAuthFilter());
-        context.addFilterDef(adminFilter);
-        FilterMap adminFilterMapping = new FilterMap();
-        adminFilterMapping.setFilterName("adminWriteAuthorization");
-        adminFilterMapping.addURLPattern("/api/billionaires/*");
-        context.addFilterMapBefore(adminFilterMapping);
 
         tomcat.start();
         System.out.println("Billionaire Statistics is running at http://" + host + ":" + port);
