@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1014">
+    <meta name="description" content="Explore the reported wealth sources behind the live billionaire ranking.">
+    <link rel="canonical" href="/wealth-sources.html">
+    <title>Wealth Sources | Wealth Index</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/pages.css?v=4">
+    <script src="/site-shell.js?v=7" defer></script>
+    <script src="/api.js?v=3" defer></script>
+    <script src="/wealth-sources.js?v=3" defer></script>
+</head>
+<body id="top">
+<site-header active="sources"></site-header>
+<main class="page-main">
+    <section class="page-intro">
+        <p class="eyebrow">LIVE DATA · FORBES</p>
+        <h1>Wealth sources</h1>
+        <p class="section-description">Explore the reported sources behind billionaire fortunes. Group totals combine the net worth of people sharing the same source label; they are not company valuations.</p>
+        <p class="source-note" id="sources-meta">Loading the live ranking…</p>
+    </section>
+    <section class="section-block page-section">
+        <div class="stat-strip insight-stats">
+            <div class="stat"><span class="stat-label">RANKED PEOPLE</span><strong id="source-people">—</strong><span class="stat-foot">In this ranking</span></div>
+            <div class="stat"><span class="stat-label">REPORTED SOURCES</span><strong id="source-count">—</strong><span class="stat-foot">Distinct source labels</span></div>
+            <div class="stat"><span class="stat-label">INDUSTRIES REPORTED</span><strong id="source-industries">—</strong><span class="stat-foot">Across ranked people</span></div>
+            <div class="stat"><span class="stat-label">LARGEST GROUP TOTAL</span><strong id="source-largest">—</strong><span class="stat-foot" id="source-largest-label">Combined net worth</span></div>
+        </div>
+
+        <div class="featured-grid" id="source-leaders" aria-live="polite">
+            <p class="loading-note">Loading live data…</p>
+        </div>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">REPORTED WEALTH SOURCES</p>
+                <h2>Sources behind the fortunes</h2>
+                <p class="section-description">Source labels are kept as Forbes reports them and grouped without splitting or interpreting them.</p>
+            </div>
+        </div>
+        <div class="table-toolbar">
+            <label class="search-box">
+                <span class="sr-only">Search wealth sources</span><span class="search-icon" aria-hidden="true">&#9906;</span>
+                <input id="source-search" type="search" placeholder="Search source, billionaire, or industry">
+            </label>
+            <label class="filter-label">
+                <span class="sr-only">Filter by industry</span>
+                <select id="source-industry-filter"><option value="">All industries</option></select>
+            </label>
+            <label class="filter-label">
+                <span class="sr-only">Sort wealth sources</span>
+                <select id="source-sort">
+                    <option value="worth">Combined net worth</option>
+                    <option value="people">Most billionaires</option>
+                    <option value="name">Source A–Z</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-wrap">
+            <table class="ranking-table">
+                <thead><tr>
+                    <th scope="col">RANK</th><th scope="col">REPORTED SOURCE(S)</th><th scope="col">BILLIONAIRES</th>
+                    <th scope="col">COMBINED NET WORTH</th><th scope="col">INDUSTRIES</th>
+                </tr></thead>
+                <tbody id="source-body"><tr><td class="table-loading" colspan="5">Loading live data…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <span class="result-count" id="source-result-count" aria-live="polite"></span>
+            <div><button class="button button-quiet" id="source-previous" type="button">Previous</button>
+                <span id="source-page-label">—</span>
+                <button class="button button-quiet" id="source-next" type="button">Next</button></div>
+        </div>
+        <div class="data-message" id="source-error" role="status" hidden></div>
+        <p class="source-disclaimer">A grouped total is the combined estimated net worth of the ranked people associated with that exact source label. It is not the market value of a company. Missing source or industry fields are not inferred.</p>
+    </section>
+    <dialog class="profile-dialog" id="source-dialog" aria-labelledby="source-dialog-title">
+        <div class="profile-dialog-content" id="source-dialog-content"></div>
+    </dialog>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1014">
+    <meta name="description" content="Explore billionaire rankings and combined net worth by reported citizenship.">
+    <title>Countries | Wealth Index</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/pages.css?v=4">
+    <script src="/site-shell.js?v=7" defer></script>
+    <script src="/api.js?v=2" defer></script>
+    <script src="/countries.js?v=3" defer></script>
+</head>
+<body id="top">
+<site-header active="countries"></site-header>
+<main class="page-main">
+    <section class="page-intro">
+        <p class="eyebrow">LIVE DATA · FORBES CITIZENSHIP</p>
+        <h1>Countries, by citizenship</h1>
+        <p class="section-description">Explore the people and estimated wealth associated with each reported citizenship. Country totals are sums of ranked individuals, not national wealth or GDP.</p>
+        <p class="source-note" id="countries-meta">Loading the live ranking…</p>
+    </section>
+    <section class="section-block page-section">
+        <div class="stat-strip insight-stats">
+            <div class="stat"><span class="stat-label">CITIZENSHIPS REPORTED</span><strong id="country-count">—</strong><span class="stat-foot">Distinct supplied values</span></div>
+            <div class="stat"><span class="stat-label">PEOPLE REPRESENTED</span><strong id="country-people">—</strong><span class="stat-foot" id="country-missing">With citizenship supplied</span></div>
+            <div class="stat"><span class="stat-label">LARGEST GROUP TOTAL</span><strong id="country-largest">—</strong><span class="stat-foot" id="country-largest-label">Combined net worth</span></div>
+            <div class="stat"><span class="stat-label">MOST PEOPLE</span><strong id="country-most-people">—</strong><span class="stat-foot" id="country-most-people-label">Citizenship</span></div>
+        </div>
+
+        <div class="featured-grid" id="country-leaders" aria-live="polite">
+            <p class="loading-note">Loading live data…</p>
+        </div>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">RANKED BY COMBINED NET WORTH</p>
+                <h2>Citizenship rankings</h2>
+                <p class="section-description">Select a country to see its highest-ranked people and combined estimated wealth.</p>
+            </div>
+        </div>
+        <div class="table-toolbar">
+            <label class="search-box">
+                <span class="sr-only">Search countries</span><span class="search-icon" aria-hidden="true">&#9906;</span>
+                <input id="country-search" type="search" placeholder="Search citizenship or billionaire">
+            </label>
+            <label class="filter-label">
+                <span class="sr-only">Sort country rankings</span>
+                <select id="country-sort">
+                    <option value="worth">Combined net worth</option>
+                    <option value="people">Most billionaires</option>
+                    <option value="name">Country A–Z</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-wrap">
+            <table class="ranking-table">
+                <thead><tr>
+                    <th scope="col">RANK</th><th scope="col">CITIZENSHIP</th><th scope="col">BILLIONAIRES</th>
+                    <th scope="col">COMBINED NET WORTH</th><th scope="col">TOP RANKED PEOPLE</th>
+                </tr></thead>
+                <tbody id="country-body"><tr><td class="table-loading" colspan="5">Loading live data…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <span class="result-count" id="country-result-count" aria-live="polite"></span>
+            <div><button class="button button-quiet" id="country-previous" type="button">Previous</button>
+                <span id="country-page-label">—</span>
+                <button class="button button-quiet" id="country-next" type="button">Next</button></div>
+        </div>
+        <div class="data-message" id="countries-error" role="status" hidden></div>
+        <p class="source-disclaimer" id="country-disclaimer">Citizenships are grouped exactly as supplied in the ranking. Combined net worth describes ranked people, not national wealth or GDP.</p>
+    </section>
+    <dialog class="profile-dialog" id="country-dialog" aria-labelledby="country-dialog-title">
+        <div class="profile-dialog-content" id="country-dialog-content"></div>
+    </dialog>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

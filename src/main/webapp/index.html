@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1014">
+    <meta name="description" content="Explore a live, source-attributed view of global wealth.">
+    <title>Wealth Index | Live Global Wealth</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/pages.css?v=4">
+    <script src="/site-shell.js?v=7" defer></script>
+    <script src="/api.js" defer></script>
+    <script src="/home.js" defer></script>
+</head>
+<body id="top">
+<site-header active="home"></site-header>
+<main>
+    <section class="hero landing-hero">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> LIVE GLOBAL RANKING</p>
+            <h1>Wealth,<br><span>in perspective.</span></h1>
+            <p class="hero-description">
+                Explore the people behind the world's largest fortunes, with ranking data fetched from Forbes.
+                Figures are estimates and can change with markets.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="/rankings.html">Explore rankings <span aria-hidden="true">&rarr;</span></a>
+                <a class="text-link" href="/about.html">How the data works <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <p class="source-note" id="home-source">Connecting to live data…</p>
+        </div>
+        <div class="hero-visual">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="visual-caption">LIVE FORBES DATA <span id="home-as-of">—</span></div>
+            <div class="visual-total" id="home-total">—</div>
+            <div class="visual-subtitle">combined net worth of the leading 10</div>
+            <div class="hero-leader" id="home-leader">
+                <span class="leader-rank">—</span>
+                <span><strong>Loading live ranking</strong><small>Waiting for provider data</small></span>
+                <b>—</b>
+            </div>
+        </div>
+    </section>
+
+    <section class="stat-strip" aria-label="Live ranking summary">
+        <div class="stat">
+            <span class="stat-label">PEOPLE IN SOURCE</span>
+            <strong id="home-count">—</strong>
+            <span class="stat-foot">Fetched from the ranking API</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">COMBINED TOP 10</span>
+            <strong id="home-top-total">—</strong>
+            <span class="stat-foot">Estimated net worth</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">CITIZENSHIPS REPORTED</span>
+            <strong id="home-countries">—</strong>
+            <span class="stat-foot">Among the leading 10</span>
+        </div>
+        <div class="stat stat-source">
+            <span class="stat-label">LAST FETCHED</span>
+            <strong id="home-fetched">—</strong>
+            <span class="stat-foot">Provider response time</span>
+        </div>
+    </section>
+
+    <section class="section-block home-leaders">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">THE LEADING FORTUNES</p>
+                <h2>At the top of the list</h2>
+                <p class="section-description">Names and values load from the live ranking API; no sample ranking is shown.</p>
+            </div>
+            <a class="text-link" href="/rankings.html">View full ranking <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="featured-grid" id="home-featured" aria-live="polite">
+            <p class="loading-note">Loading provider data…</p>
+        </div>
+        <div class="data-message" id="home-error" role="status" hidden></div>
+    </section>
+
+    <section class="methodology home-methodology">
+        <div>
+            <p class="eyebrow">SOURCE &amp; METHOD</p>
+            <h2>Fresh data, clearly attributed.</h2>
+        </div>
+        <div class="methodology-copy">
+            <p>The ranking is requested from Forbes when needed and cached briefly by the server. Source data is never replaced with a built-in sample list.</p>
+            <a href="/about.html">Read the methodology <span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

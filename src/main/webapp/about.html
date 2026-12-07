@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1014">
+    <meta name="description" content="Learn about Wealth Index data sources, handling, and methodology.">
+    <title>About &amp; Methodology | Wealth Index</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/pages.css?v=4">
+    <script src="/site-shell.js?v=7" defer></script>
+</head>
+<body id="top">
+<site-header active="about"></site-header>
+<main class="page-main">
+    <section class="page-intro">
+        <p class="eyebrow">ABOUT THIS PROJECT</p>
+        <h1>Sources before assumptions.</h1>
+        <p class="section-description">Wealth Index presents provider data with clear provenance and avoids filling gaps with invented values.</p>
+    </section>
+    <section class="section-block page-section about-grid">
+        <article class="info-card">
+            <p class="eyebrow">PRIMARY SOURCE</p>
+            <h2>Forbes real-time ranking API</h2>
+            <p>The server requests the Forbes real-time billionaire ranking when a page loads. Successful responses are cached for up to five minutes to reduce repeated provider requests.</p>
+            <a class="text-link" href="https://www.forbes.com/billionaires/" target="_blank" rel="noopener noreferrer">Visit Forbes Billionaires <span aria-hidden="true">&nearr;</span></a>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">WEALTH SOURCES</p>
+            <h2>Grouped exactly as reported</h2>
+            <p>The Wealth Sources page groups people by the source labels in the Forbes ranking. Group totals add the ranked individuals’ estimated net worth and are not company valuations. Labels are not split or inferred.</p>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">COUNTRY EXPLORER</p>
+            <h2>Citizenship, not national wealth</h2>
+            <p>The Countries page groups ranked people by Forbes-reported citizenship. Combined net worth describes those individuals only; it is not the country’s GDP or total wealth.</p>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">INDIVIDUAL PROFILES</p>
+            <h2>Wikipedia and Wikidata</h2>
+            <p>Select a person in Rankings to request a matching Wikipedia summary and image; age is calculated from Wikidata when a birth date is available. Selecting a source label in Wealth Sources opens its Forbes group details and looks for a matching Wikipedia article. Unavailable matches are identified rather than guessed.</p>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">OPTIONAL MARKET DATA</p>
+            <h2>FMP company details</h2>
+            <p>For a Wealth Sources label, search for and confirm a listed-company ticker to view its market quote, price history, profile, recent income statement, and news. This data describes the selected company, not a billionaire’s personal wealth. It requires a server-side FMP API key and plan access to the requested endpoints.</p>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">CALCULATED INSIGHTS</p>
+            <h2>Derived from the ranking</h2>
+            <p>Insights totals are calculated from the current ranking response. Industry counts include each supplied category for a person; source and citizenship groups use reported labels. Grouped net worth is not a company valuation or national wealth.</p>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">FIELDS &amp; LIMITATIONS</p>
+            <h2>Only values the source supplies</h2>
+            <p>Forbes supplies ranking, net worth, citizenship, industry, and wealth-source labels. Wikipedia and Wikidata supply optional profile details. Missing fields appear as “Not supplied”; we do not infer them.</p>
+        </article>
+        <article class="info-card">
+            <p class="eyebrow">AVAILABILITY</p>
+            <h2>No stale sample fallback</h2>
+            <p>If the live provider cannot be reached, the ranking and derived insights show an explicit unavailable state. This project does not silently substitute a bundled list or old database records.</p>
+        </article>
+    </section>
+    <section class="methodology about-note">
+        <div><p class="eyebrow">IMPORTANT</p><h2>Estimates, not financial advice.</h2></div>
+        <div class="methodology-copy"><p>Net-worth estimates are subject to methodology and market movements. This educational project is not affiliated with Forbes and should not be used as an investment or valuation source.</p></div>
+    </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

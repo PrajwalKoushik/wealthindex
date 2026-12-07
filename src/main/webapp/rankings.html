@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1014">
+    <meta name="description" content="Search the live Forbes real-time billionaire ranking.">
+    <title>Rankings | Wealth Index</title>
+    <link rel="stylesheet" href="/styles.css?v=5">
+    <link rel="stylesheet" href="/pages.css?v=4">
+    <script src="/site-shell.js?v=7" defer></script>
+    <script src="/api.js?v=2" defer></script>
+    <script src="/rankings.js?v=2" defer></script>
+</head>
+<body id="top">
+<site-header active="rankings"></site-header>
+<main class="page-main">
+    <section class="page-intro">
+        <p class="eyebrow">LIVE DATA · FORBES</p>
+        <h1>Global rankings</h1>
+        <p class="section-description">Search and sort the Forbes ranking. Select anywhere in a person’s column to open their public profile and follow the Wikipedia link; missing details are identified rather than guessed.</p>
+        <p class="source-note" id="ranking-meta">Loading the live ranking…</p>
+    </section>
+    <section class="section-block page-section">
+        <div class="table-toolbar">
+            <label class="search-box">
+                <span class="sr-only">Search ranking</span><span class="search-icon" aria-hidden="true">&#9906;</span>
+                <input id="search-input" type="search" placeholder="Search name, industry, source, or citizenship">
+            </label>
+            <label class="filter-label">
+                <span class="sr-only">Filter by industry</span>
+                <select id="industry-filter"><option value="">All industries</option></select>
+            </label>
+            <label class="filter-label">
+                <span class="sr-only">Sort ranking</span>
+                <select id="sort-order">
+                    <option value="rank">Source rank</option>
+                    <option value="wealth-desc">Highest net worth</option>
+                    <option value="wealth-asc">Lowest net worth</option>
+                    <option value="name">Name A–Z</option>
+                </select>
+            </label>
+        </div>
+        <div class="table-wrap">
+            <table class="ranking-table">
+                <thead><tr>
+                    <th scope="col">RANK</th><th scope="col">PERSON</th><th scope="col">NET WORTH</th>
+                    <th scope="col">SOURCE</th><th scope="col">CITIZENSHIP</th>
+                </tr></thead>
+                <tbody id="ranking-body"><tr><td class="table-loading" colspan="5">Loading live data…</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <span class="result-count" id="result-count" aria-live="polite"></span>
+            <div><button class="button button-quiet" id="previous-page" type="button">Previous</button>
+                <span id="page-label" aria-live="polite">—</span>
+                <button class="button button-quiet" id="next-page" type="button">Next</button></div>
+        </div>
+        <div class="data-message" id="ranking-error" role="status" hidden></div>
+    </section>
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+        <div class="profile-dialog-content" id="profile-dialog-content"></div>
+    </dialog>
+</main>
+<site-footer></site-footer>
+</body>
+</html>

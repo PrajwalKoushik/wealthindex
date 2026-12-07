@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1014">
+    <meta name="description" content="Explore insights calculated from the live Forbes wealth ranking.">
+    <title>Insights | Wealth Index</title>
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="stylesheet" href="/pages.css?v=4">
+    <script src="/site-shell.js?v=7" defer></script>
+    <script src="/api.js" defer></script>
+    <script src="/insights.js?v=3" defer></script>
+</head>
+<body id="top">
+<site-header active="insights"></site-header>
+<main class="page-main">
+    <section class="page-intro">
+        <p class="eyebrow">CALCULATED FROM THE LIVE FEED</p>
+        <h1>Wealth in context</h1>
+        <p class="section-description">Metrics and charts are derived from the current ranking response. Categories and totals are not preset.</p>
+        <p class="source-note" id="insights-meta">Loading live data…</p>
+    </section>
+    <section class="section-block page-section">
+        <div class="stat-strip insight-stats insights-summary">
+            <div class="stat"><span class="stat-label">PEOPLE IN RANKING</span><strong id="insight-count">—</strong><span class="stat-foot">Current response</span></div>
+            <div class="stat"><span class="stat-label">TOP 10 COMBINED</span><strong id="insight-total">—</strong><span class="stat-foot">Estimated wealth</span></div>
+            <div class="stat"><span class="stat-label">INDUSTRY CATEGORIES</span><strong id="insight-industries">—</strong><span class="stat-foot">Distinct supplied values</span></div>
+            <div class="stat"><span class="stat-label">CITIZENSHIPS</span><strong id="insight-countries">—</strong><span class="stat-foot">Distinct supplied values</span></div>
+            <div class="stat"><span class="stat-label">WEALTH SOURCES</span><strong id="insight-sources">—</strong><span class="stat-foot">Distinct supplied labels</span></div>
+        </div>
+        <div class="insights-grid">
+            <article class="insight-card">
+                <div class="insight-title"><div><p class="eyebrow">TOP FORTUNES</p><h2>Estimated net worth</h2></div><span class="chart-unit">USD BILLIONS</span></div>
+                <div class="bar-chart" id="wealth-chart"><p class="loading-note">Loading provider data…</p></div>
+            </article>
+            <article class="insight-card">
+                <div class="insight-title"><div><p class="eyebrow">BY INDUSTRY</p><h2>Reported categories</h2></div></div>
+                <p class="insight-note">A person is counted in each industry category supplied for them.</p>
+                <div class="category-list" id="industry-chart"><p class="loading-note">Loading provider data…</p></div>
+            </article>
+        </div>
+        <p class="insight-method-note">Explore <a href="/wealth-sources.html">Wealth Sources</a> for exact source-label groups and <a href="/countries.html">Countries</a> for citizenship rankings. Grouped totals describe ranked people, not company values or national wealth.</p>
+        <div class="data-message" id="insights-error" role="status" hidden></div>
+    </section>
+</main>
+<site-footer></site-footer>
+</body>
+</html>
